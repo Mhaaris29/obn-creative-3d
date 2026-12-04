@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
 export function ScrollExperience() {
-  const root = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    const element = root.current;
-    if (!element) return;
+    const stage = document.querySelector<HTMLElement>(".orb-stage");
+    if (!stage) return;
 
     const mm = gsap.matchMedia();
+    stage.dataset.progress = "0";
 
     mm.add(
       {
@@ -22,9 +21,6 @@ export function ScrollExperience() {
       },
       (context) => {
         const isDesktop = context.conditions?.desktop;
-        const orb = element.querySelector<HTMLElement>(".orb-stage");
-        const core = element.querySelector<HTMLElement>(".orb-core");
-        if (!orb || !core) return;
 
         const travel = gsap.timeline({
           scrollTrigger: {
@@ -32,27 +28,22 @@ export function ScrollExperience() {
             start: "top 85%",
             end: "bottom 25%",
             scrub: 1.2,
+            onUpdate: (self) => {
+              stage.dataset.progress = self.progress.toFixed(3);
+            },
+            onLeaveBack: () => {
+              stage.dataset.progress = "0";
+            },
           },
         });
 
-        travel
-          .to(orb, {
-            x: isDesktop ? -150 : -40,
-            y: isDesktop ? 230 : 120,
-            scale: isDesktop ? 0.72 : 0.82,
-            rotate: isDesktop ? 18 : 8,
-            ease: "none",
-          })
-          .to(
-            core,
-            {
-              borderRadius: "34%",
-              rotate: 105,
-              filter: "hue-rotate(32deg)",
-              ease: "none",
-            },
-            0,
-          );
+        travel.to(stage, {
+          x: isDesktop ? -150 : -40,
+          y: isDesktop ? 230 : 120,
+          scale: isDesktop ? 0.72 : 0.82,
+          rotate: isDesktop ? 18 : 8,
+          ease: "none",
+        });
 
         gsap.utils.toArray<HTMLElement>(".service-card").forEach((card, index) => {
           gsap.fromTo(
@@ -80,8 +71,11 @@ export function ScrollExperience() {
       },
     );
 
-    return () => mm.revert();
+    return () => {
+      mm.revert();
+      delete stage.dataset.progress;
+    };
   }, []);
 
-  return <div ref={root} className="pointer-events-none absolute inset-0" aria-hidden="true" />;
+  return null;
 }
