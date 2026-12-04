@@ -154,7 +154,7 @@ export default function Home() {
               Tell us what you are building, changing or imagining. Let&apos;s
               explore the right digital direction for your business.
             </p>
-            <a className="button-primary" href="mailto:hello@obn.org.in">
+            <a className="button-primary" href="https://www.obn.org.in" target="_blank" rel="noreferrer">
               Start a project <ArrowUpRight size={15} />
             </a>
           </div>
