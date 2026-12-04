@@ -219,11 +219,23 @@ function UniverseScene({
   stageRef: StageRef;
   compact: boolean;
 }) {
-  const environments = useRef<(THREE.Group | null)[]>([]);
+  const websiteRef = useRef<THREE.Group>(null);
+  const searchRef = useRef<THREE.Group>(null);
+  const campaignRef = useRef<THREE.Group>(null);
+  const appRef = useRef<THREE.Group>(null);
+  const strategyRef = useRef<THREE.Group>(null);
 
   useFrame((state, delta) => {
     const activeScene = Math.min(4, Math.max(0, Number(stageRef.current?.dataset.scene ?? 0)));
-    environments.current.forEach((group, index) => {
+    const environments = [
+      websiteRef.current,
+      searchRef.current,
+      campaignRef.current,
+      appRef.current,
+      strategyRef.current,
+    ];
+
+    environments.forEach((group, index) => {
       if (!group) return;
       const target = index === activeScene ? 1 : 0.001;
       const scale = THREE.MathUtils.damp(group.scale.x, target, 3.8, delta);
@@ -238,10 +250,6 @@ function UniverseScene({
     });
   });
 
-  const setRef = (index: number) => (node: THREE.Group | null) => {
-    environments.current[index] = node;
-  };
-
   return (
     <>
       <ambientLight intensity={0.58} />
@@ -249,23 +257,23 @@ function UniverseScene({
       <pointLight position={[-4, -2, -3]} intensity={24} color="#d9b66f" />
       <pointLight position={[0, 4, -2]} intensity={12} color="#315fae" />
 
-      <group ref={setRef(0)} scale={0.001}>
+      <group ref={websiteRef} scale={0.001}>
         <WebsiteEnvironment />
         <SeedCore />
       </group>
-      <group ref={setRef(1)} scale={0.001}>
+      <group ref={searchRef} scale={0.001}>
         <SearchEnvironment />
         <SeedCore />
       </group>
-      <group ref={setRef(2)} scale={0.001}>
+      <group ref={campaignRef} scale={0.001}>
         <CampaignEnvironment />
         <SeedCore />
       </group>
-      <group ref={setRef(3)} scale={0.001}>
+      <group ref={appRef} scale={0.001}>
         <AppEnvironment />
         <SeedCore />
       </group>
-      <group ref={setRef(4)} scale={0.001}>
+      <group ref={strategyRef} scale={0.001}>
         <StrategyEnvironment />
         <SeedCore />
       </group>
