@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { ScrollExperience } from "@/components/universe/ScrollExperience";
+import { UniverseCanvasLoader } from "@/components/universe/UniverseCanvasLoader";
 
 const services = [
   {
@@ -62,12 +63,7 @@ export default function Home() {
         <div className="hero-glow" />
         <div className="orb-stage" aria-hidden="true">
           <div className="orb-halo" />
-          <div className="orbit orbit-three" />
-          <div className="orbit orbit-two" />
-          <div className="orbit" />
-          <div className="orb-core" />
-          <span className="orb-dot one" />
-          <span className="orb-dot two" />
+          <UniverseCanvasLoader />
           <span className="orb-label">One connected universe</span>
         </div>
         <div className="container hero-inner">
