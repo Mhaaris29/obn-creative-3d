@@ -107,41 +107,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
   width: min(56vw, 720px); aspect-ratio: 1; transform: translateY(-48%);
   perspective: 1000px; pointer-events: none;
 }
-.orb-halo {
-  position: absolute; inset: 12%; border-radius: 50%;
-  background: radial-gradient(circle, rgba(82,136,242,.22), transparent 66%);
-  filter: blur(22px); animation: haloPulse 7s ease-in-out infinite;
-}
-.orb-core {
+.universe-canvas { position: absolute; inset: 0; }
+.universe-canvas canvas { display: block; width: 100%; height: 100%; }
+.orb-fallback {
   position: absolute; inset: 23%; border-radius: 50%;
-  background:
-    radial-gradient(circle at 31% 23%, rgba(255,255,255,.88), transparent 8%),
-    radial-gradient(circle at 35% 30%, rgba(124,175,255,.95), transparent 22%),
-    radial-gradient(circle at 67% 70%, rgba(25,54,110,.9), transparent 36%),
-    radial-gradient(circle at 43% 42%, #477bd4 0%, #172b53 48%, #07101f 76%);
-  box-shadow: inset -28px -35px 75px rgba(0,0,0,.72),
-    inset 15px 14px 45px rgba(180,210,255,.35),
-    0 0 80px rgba(67,127,235,.28), 0 0 160px rgba(39,89,177,.18);
+  background: radial-gradient(circle at 32% 25%, #c6dcff, #5689de 24%, #172b53 65%, #07101f);
+  box-shadow: 0 0 90px rgba(67,127,235,.28), inset -28px -35px 75px rgba(0,0,0,.6);
   animation: coreFloat 8s ease-in-out infinite;
 }
-.orb-core::after {
-  content: ""; position: absolute; inset: 2%; border-radius: inherit;
-  border: 1px solid rgba(197,220,255,.38);
-  background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 34%, rgba(5,12,24,.2) 80%);
-}
-.orbit {
-  position: absolute; inset: 12% 2%; border: 1px solid rgba(141,181,255,.36);
-  border-radius: 50%; transform: rotate(-26deg) rotateX(67deg);
-  box-shadow: 0 0 24px rgba(91,140,255,.08);
-}
-.orbit.orbit-two { inset: 4% 13%; transform: rotate(52deg) rotateX(69deg); border-color: rgba(217,182,111,.35); }
-.orbit.orbit-three { inset: 18% -4%; transform: rotate(88deg) rotateX(72deg); border-color: rgba(141,181,255,.18); }
-.orb-dot {
-  position: absolute; width: 8px; height: 8px; border-radius: 50%;
-  background: #d9e7ff; box-shadow: 0 0 18px #76a8ff, 0 0 38px #477bd4;
-}
-.orb-dot.one { left: 18%; top: 27%; }
-.orb-dot.two { right: 16%; bottom: 28%; background: var(--gold); box-shadow: 0 0 18px var(--gold); }
 .orb-label {
   position: absolute; right: 5%; bottom: 22%; color: #9aabc4;
   font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
