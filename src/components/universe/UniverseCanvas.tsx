@@ -5,7 +5,7 @@ import { Canvas, useFrame } from "@react-three/fiber";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 
-type StageRef = React.RefObject<HTMLDivElement | null>;
+type StageRef = React.RefObject<HTMLElement | null>;
 
 function OrbitalRing({
   radius,
@@ -164,7 +164,7 @@ function UniverseScene({
 
 export function UniverseCanvas() {
   const container = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement | null>(null);
+  const stageRef = useRef<HTMLElement | null>(null);
   const [compact, setCompact] = useState(false);
 
   useEffect(() => {
