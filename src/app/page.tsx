@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { ScrollExperience } from "@/components/universe/ScrollExperience";
-import { UniverseCanvasLoader } from "@/components/universe/UniverseCanvasLoader";
 
 const services = [
   {
@@ -61,10 +60,12 @@ export default function Home() {
 
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-glow" />
-        <div className="orb-stage" aria-hidden="true">
-          <div className="orb-halo" />
-          <UniverseCanvasLoader />
-          <span className="orb-label">One connected universe</span>
+        <div className="hero-orb" aria-hidden="true">
+          <div className="hero-orb-halo" />
+          <div className="hero-orbit hero-orbit-blue" />
+          <div className="hero-orbit hero-orbit-gold" />
+          <div className="hero-orb-core" />
+          <span className="hero-orb-label">One connected universe</span>
         </div>
         <div className="container hero-inner">
           <div className="hero-copy">
@@ -109,17 +110,7 @@ export default function Home() {
               experience for your customers and your business.
             </p>
           </div>
-          <div className="service-grid">
-            {services.map((service) => (
-              <article className="service-card" key={service.number}>
-                <span className="service-index">{service.number} / OBN SERVICE</span>
-                <span className="service-arrow"><ArrowUpRight size={19} /></span>
-                <div className="service-orbit" aria-hidden="true" />
-                <h3>{service.title}</h3>
-                <p>{service.description}</p>
-              </article>
-            ))}
-          </div>
+          <ScrollExperience />
         </div>
       </section>
 
