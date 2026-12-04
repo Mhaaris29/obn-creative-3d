@@ -39,20 +39,6 @@ function Ring({
   );
 }
 
-function BuildPart({
-  objectRef,
-  start,
-  exit,
-  baseY,
-}: {
-  objectRef: RefObject<THREE.Group | null>;
-  start: number;
-  exit: number;
-  baseY: number;
-}) {
-  return null;
-}
-
 function WebsiteEnvironment() {
   const nav = useRef<THREE.Group>(null);
   const hero = useRef<THREE.Group>(null);
