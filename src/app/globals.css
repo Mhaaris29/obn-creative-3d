@@ -237,6 +237,29 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .universe-visual-index { color: var(--gold); }
 .universe-live-dot { width: 6px; height: 6px; flex-shrink: 0; margin-right: 2px; border-radius: 50%; background: #8bc2ff; box-shadow: 0 0 12px #8bc2ff; }
 .universe-stage { position: relative; flex: 1; min-height: 420px; }
+.universe-canvas { position: absolute; inset: 0; }
+.universe-canvas canvas { display: block; width: 100%; height: 100%; }
+.universe-stage .orb-fallback {
+  position: absolute; inset: 10% 5%; overflow: hidden;
+  border: 1px solid rgba(141,181,255,.3); border-radius: 16px;
+  background: linear-gradient(145deg, #142844, #091321);
+  box-shadow: 0 24px 70px rgba(0,0,0,.34);
+}
+.universe-stage .orb-fallback::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 13%;
+  border-bottom: 1px solid rgba(141,181,255,.24);
+  background: linear-gradient(90deg, #233c60 0 18%, transparent 18% 100%);
+}
+.universe-stage .orb-fallback::after {
+  content: ""; position: absolute; left: 7%; right: 7%; top: 25%; height: 54%;
+  background:
+    linear-gradient(#92b8f5,#92b8f5) left top / 42% 8px no-repeat,
+    linear-gradient(#536d90,#536d90) left 25px / 35% 5px no-repeat,
+    linear-gradient(#24436b,#24436b) right top / 40% 100% no-repeat,
+    linear-gradient(#253d5e,#253d5e) left bottom / 28% 24% no-repeat,
+    linear-gradient(#253d5e,#253d5e) center bottom / 28% 24% no-repeat;
+  opacity: .88;
+}
 .universe-visual-bottom { border-top: 1px solid rgba(141,181,255,.12); color: #71829b; }
 .universe-orbit-caption { color: #d9b66f; }
 .universe-steps { display: flex; flex-direction: column; min-width: 0; }
