@@ -2,38 +2,7 @@ import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { ScrollExperience } from "@/components/universe/ScrollExperience";
 
-const services = [
-  {
-    number: "01",
-    title: "Website Development",
-    description:
-      "Distinctive digital homes, thoughtful e-commerce experiences and custom platforms built around the way your business works.",
-  },
-  {
-    number: "02",
-    title: "SEO & Organic Growth",
-    description:
-      "A stronger search presence through technical foundations, useful content, local visibility and measurable organic strategy.",
-  },
-  {
-    number: "03",
-    title: "Digital Marketing",
-    description:
-      "Focused campaigns across search and social that connect the right message with the right audience.",
-  },
-  {
-    number: "04",
-    title: "App Development",
-    description:
-      "Purposeful mobile and web applications designed to make everyday digital experiences simpler and more connected.",
-  },
-  {
-    number: "05",
-    title: "Digital Strategy",
-    description:
-      "Clear direction across technology, customer experience and growth priorities—turning ambitious ideas into practical roadmaps.",
-  },
-];
+
 
 const process = [
   ["01", "Discover", "We learn about your business, audience and the opportunity ahead."],
